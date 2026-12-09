@@ -46,7 +46,8 @@ SD.data_list <- function(metadata = FALSE) {
 #'    Bioc's Open Storage Network (NSF) OSN bucket (spatialdata v0.3.0, zarr v2)
 #'  }
 #'  \item{sandbox}{
-#'    scverse's spatialdata-sandbox bucket at EMBL.
+#'    scverse's spatialdata-sandbox bucket, served at
+#'    \url{https://exampledata.scverse.org/spatialdata/spatialdata-sandbox}.
 #'  }
 #' }
 #' 
@@ -245,7 +246,7 @@ SD.data_load <- function(id,
 ####
 
 .OSN_PATH <- "https://mghp.osn.xsede.org/bir190004-bucket01/BiocSpatialData"
-.SANDBOX_PATH <- "https://s3.embl.de/spatialdata/spatialdata-sandbox"
+.SANDBOX_PATH <- "https://exampledata.scverse.org/spatialdata/spatialdata-sandbox"
 
 #' bucket_path
 #' 
@@ -257,7 +258,8 @@ SD.data_load <- function(id,
 #'        Bioc's Open Storage Network (NSF) OSN bucket (spatialdata v0.3.0, zarr v2)
 #'    }
 #'    \item{sandbox}{
-#'        scverse's spatialdata-sandbox bucket at EMBL.
+#'        scverse's spatialdata-sandbox bucket, served at
+#'        \url{https://exampledata.scverse.org/spatialdata/spatialdata-sandbox}.
 #'    }
 #' }
 #' 

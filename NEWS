@@ -1,3 +1,9 @@
+# SpatialData 1.1.1
+
+* Migrate the 'sandbox' source from the decommissioned EMBL S3 endpoint
+  (s3.embl.de) to the new scverse exampledata bucket, served at
+  https://exampledata.scverse.org/spatialdata/spatialdata-sandbox
+
 # SpatialData.data 0.99.10
 
 * Remove support for spatialdata-io and dummy-spatialdata before BioC 
