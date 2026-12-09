@@ -10,7 +10,8 @@
 #'        Bioc's Open Storage Network (NSF) OSN bucket (spatialdata v0.3.0, zarr v2)
 #'    }
 #'    \item{sandbox}{
-#'        scverse's spatialdata-sandbox bucket at EMBL.
+#'        scverse's spatialdata-sandbox bucket, served at
+#'        \url{https://exampledata.scverse.org/spatialdata/spatialdata-sandbox}.
 #'    }
 #' }
 #' 
@@ -58,14 +59,15 @@ SD.data_available <- function(src = "sandbox"){
 #' @noRd
 .available_sandbox <- function(version = "0.7.1") {
     .check_paws()
-    .check_aws_region()
+    # We check the bucket behind https://exampledata.scverse.org
+    # because the front doesn't support listing.
     message("checking scverse spatialdata-sandbox bucket...")
     s3 <-  paws.storage::s3(
         credentials=list(anonymous=TRUE),
-        endpoint="https://s3.embl.de/")
+        region="eu-west-1")
     zz <- s3$list_objects(
-        Bucket="spatialdata",
-        Prefix="spatialdata-sandbox") 
+        Bucket="scverse-exampledata",
+        Prefix="spatialdata/spatialdata-sandbox") 
     keys <- lapply(zz$Contents, "[[", "Key")
     keys <- basename(grepv("/", keys, fixed = TRUE))
     keys[!is.na(keys) & endsWith(keys, paste0(version, ".zip"))]
